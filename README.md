@@ -11,8 +11,8 @@ hidapi installation required.
 
 - **Pure Dart.** No Flutter dependency. Works in CLI tools, servers, and
   any Dart application.
-- **Modern build.** Uses Dart 3.10 native build hooks to compile hidapi
-  from vendored source. No manual toolchain setup beyond a C compiler.
+- **Compiled at build time.** A Dart build hook downloads the hidapi
+  source and compiles it. The only toolchain to install is a C compiler.
 - **Complete API.** Wraps every public hidapi function — enumerate, open,
   read/write, feature and input reports, report descriptors, string
   queries, device info, and version introspection.
@@ -82,8 +82,9 @@ for full details.
 
 ## How the build works
 
-The Dart build hook downloads a pinned, SHA-256-verified hidapi tarball
-on first build and caches it. No manual steps beyond a C toolchain.
+The Dart build hook downloads a pinned hidapi source tarball from GitHub
+on the first build, checks its SHA-256 hash, and caches it. The first
+build therefore needs network access.
 
 ## Upstream
 
@@ -98,4 +99,5 @@ File bugs and feature requests on the
 
 ## License
 
-See [LICENSE](LICENSE).
+BSD 3-Clause. See [LICENSE](LICENSE), which also carries the terms of the
+hidapi C library.

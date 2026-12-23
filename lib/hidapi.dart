@@ -1,7 +1,7 @@
 /// Cross-platform Dart bindings for hidapi.
 ///
 /// Provides idiomatic Dart access to USB HID devices via the proven hidapi
-/// C library, compiled from vendored source at build time.
+/// C library, compiled from source at build time.
 library;
 
 import 'dart:ffi';
